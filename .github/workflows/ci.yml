@@ -46,6 +46,10 @@ jobs:
       - run: node --test integrations/openclaw/test/*.test.js
       - run: git diff --check
       - run: ./tools/check-tree.sh
+      - run: >-
+          python3 -m pip install --only-binary=:all: --no-deps --require-hashes -r tools/requirements-docs.txt
+      - run: python3 -m unittest discover -s tools -p test_doc_links.py
+      - run: python3 tools/check_doc_links.py
   arch-preflight:
     # The full source gate that README.md tells Arch contributors to run and
     # that tools/ci/build-release.sh runs before every ISO build: same image,

@@ -64,6 +64,17 @@ Arch install; a green run is source evidence only:
   tests, and checks dev/production rendering and Fast Refresh in Chromium. See
   [its README](experiments/shell-prototype/README.md) for local commands and limitations.
 
+To check active documentation in a Python 3.12 virtual environment, run:
+
+```sh
+python3 -m pip install --only-binary=:all: --no-deps --require-hashes -r tools/requirements-docs.txt
+python3 -m unittest discover -s tools -p test_doc_links.py
+python3 tools/check_doc_links.py
+```
+
+Stage new linked files first. The check uses tracked paths and skips external
+URLs, heading fragments, historical docs and frozen experiment records.
+
 Local equivalents:
 
 - The complete unit suite runs on Linux with Python 3.12+ and Node 24+
